@@ -1,0 +1,27 @@
+// Copy this to launch.json in .vscode
+// to use the vscode debugger
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost",
+            "url": "http://solarmonkey.localhost",
+            "webRoot": "${workspaceFolder}/frontend"
+        },
+        {
+            "name": "Run Django",
+            "type": "python",
+            "request": "attach",
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/app",
+                    "remoteRoot": "/usr/src/app"
+                }
+            ],
+            "port": 1234,
+            "host": "solarmonkey.localhost"
+        }
+    ]
+}

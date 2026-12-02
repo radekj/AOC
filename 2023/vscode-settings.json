@@ -1,0 +1,41 @@
+// Example file of the .vscode/settings.json to use for this project
+{
+    "files.exclude": {
+        "**/.git": true,
+        "**/.DS_Store": true,
+        "**/__pycache__": true,
+        "app/.coverage": true,
+        "frontend/.nyc_output": true,
+        "frontend/.tmp": true,
+        "node_modules/": true,
+        "**/.mypy_cache/": true
+    },
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "isort.args": [
+        "--settings-path=${workspaceFolder}/app/setup.cfg"
+    ],
+    "python.formatting.provider": "black",
+    "[python]": {
+        "editor.codeActionsOnSave": {
+            "source.organizeImports": true
+        },
+        "editor.formatOnSave": true
+    },
+    "python.linting.enabled": true,
+    "python.linting.flake8Enabled": true,
+    "eslint.alwaysShowStatus": true,
+    "[javascript]": {
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": true
+        },
+        "editor.formatOnSave": true,
+        "editor.rulers": [
+            89
+        ]
+    },
+    "javascript.format.enable": false,
+    "javascript.validate.enable": false,
+    "typescript.validate.enable": false,
+    "prettier.requireConfig": true
+}
