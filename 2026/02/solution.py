@@ -20,7 +20,7 @@ def rearrange(program):
         weights = {"r": 0, "o": 5, "y": 4, "g": 3, "b": 2, "v": 1}
         return weights[x]
 
-    new_program = sorted(list(program), key=_compare)
+    new_program = sorted(program, key=_compare)
     return new_program
 
 
