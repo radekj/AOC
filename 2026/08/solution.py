@@ -21,31 +21,46 @@ def gen_password(seed, pass_start, pass_len):
     return password
 
 
-def gen_password_optimized(seed, steps):
+def gen_password_optimized(seed, steps, offset, pass_len):
     password = seed
+    pass_range = (offset, offset + pass_len)
 
     def _gen_next_part(prev_part, password):
-        prefix = password[0:2][::-1]
-        next_part = prefix + prev_part[:-1]
-        return next_part, password
+        if not prev_part:
+            next_part = password[:1]
+        elif len(prev_part) == 1:
+            next_part = password[:2][::-1]
+        else:
+            prefix = password[:2][::-1]
+            next_part = prefix + prev_part[:-1]
+        return next_part
 
-    password = seed[1:] + seed[0]
-    prev_part = "1"
-    step = 1
+    step = 0
+    prev_part = ""
+    prev_part_range = (len(seed), len(seed))
 
     while step <= steps:
-        next_part, password = _gen_next_part(prev_part, password)
-        step += 1
-        prev_part = next_part
-        password = password[2:]
+        next_part = _gen_next_part(prev_part, password)
+        next_part_range = (prev_part_range[1], prev_part_range[1] + len(next_part))
 
-        if len(password) < steps * 2:
+        span = (prev_part_range[0], next_part_range[1])
+        if pass_range[0] > span[0] and pass_range[1] < span[1]:
+            part = prev_part + next_part
+            return part[pass_range[0] - span[0] - 1 : pass_range[1] - span[0] - 1]
+
+        prev_part = next_part
+        prev_part_range = next_part_range
+
+        step += 1
+        password = password[min(len(prev_part), 2) :]
+
+        if len(password) < steps * 2 + 1000:
             password += next_part
 
         print((step / steps) * 100)
-        # print(len(password), len(next_part))
+        # print(next_part)
 
-    return next_part, password
+    return password
 
 
 def count_steps(offset, seed_len, pass_len):
@@ -65,7 +80,7 @@ def password_length_after_n_steps(seed_len, n):
 
 def solution1():
     seed = "vgbkdrqc"
-    pass_start = 1279
+    pass_start = 2222
     pass_len = 16
 
     return gen_password(seed, pass_start, pass_len)
@@ -73,36 +88,22 @@ def solution1():
 
 def solution2():
     pass_start = 1279
-    offset = 0
+    offset = 100_000_000_000_000
     offset = offset + pass_start
     seed = "vgbkdrqc"
     pass_len = 16
 
-    # pass_start = 1279
-    # offset = 0
-    # offset = offset + pass_start
-    # seed = "vgbkdrqc"
-    # pass_len = 16
-
     counted_steps = count_steps(offset, len(seed), pass_len)
-    # 14_142_135
-    # pass_len_after_processing = password_length_after_n_steps(len(seed), counted_steps)
-    # 99_999_998_250_188
 
-    # shift = pass_len_after_processing - offset
-    # # 1_749_812
+    password = gen_password_optimized(seed, counted_steps, offset, pass_len)
 
-    next_part, password = gen_password_optimized(seed, counted_steps)
-
-    return password[
-        offset - counted_steps * 2 - 2 : offset - counted_steps * 2 + pass_len - 2
-    ]
+    return password
 
 
 def main():
-    # result1 = solution1()
-    # # vvbgdvckbqrdkvcq
-    # print(result1)
+    result1 = solution1()
+    # vvbgdvckbqrdkvcq
+    print(result1)
 
     result2 = solution2()
     print(result2)
